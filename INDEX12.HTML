@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p class="text"></p>
+    <textarea name="" id="" class="area"></textarea>
+    <span></span>
+    <script>
+        let matnlar = [
+            "Bugun 7-b sind uchun frontend darsi",
+            "Salom dunyo",
+            "Hozir oxirgi dars",
+            "Ertaga inglis tili ustozzi moshina urib ketsin didi abdumalik erkak gap"
+        ]
+        let randomMatn = matnlar[Math.floor(Math.random() * matnlar.length)]
+
+        const text = document.querySelector(".text")
+
+        text.innerHTML = randomMatn
+
+        const area = document.querySelector(".area")
+        
+        area.oninput = () => {
+            let userText = area.values
+            let str = ""
+            for(let i = 0; i < randomMatn.length; i++){
+                if(userText[i] == null){
+                    str += `<span>${randomMatn[i]}</span>`
+                }
+            }
+        }
+    </script>
+</body>
+</html>

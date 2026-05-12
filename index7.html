@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgb(12, 15, 26);
+            border: 1px solid rgb(26, 31, 46);
+            gap: 20px;
+        }
+        .wrapper{
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            width: 600px;
+            height: 400px;
+            gap: 20px;
+            color: white;
+            text-shadow: rgba(0, 245, 160, 0.533) 0px 0px 24px;
+        }
+        .soz{
+            width: 150px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid greenyellow;
+            border-radius: 20px;
+        }
+        .belgi{
+            width: 150px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid blue;
+            border-radius: 20px;
+        }
+        .harf{
+            width: 150px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid purple;
+            border-radius: 20px;
+        }
+        .gap{
+            width: 150px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid rgba(255, 214, 10, 0.2);
+            border-radius: 20px;
+        }
+        .poragrof{
+            width: 150px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid red;
+            border-radius: 20px;
+        }
+        .reading{
+            width: 150px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid rgba(90, 217, 172, 0.2);
+            border-radius: 20px;
+        }
+        .js-textarea{
+            width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <form action="" class="js-form">
+    </form>
+    <div class="wrapper">
+        <textarea name="" id="" class="js-textarea"></textarea>
+        <p class="soz">0</p>
+        <p class="belgi">0</p>
+        <p class="harf">0</p>
+        <p class="gap">0</p>
+        <p class="poragrof">0</p>
+        <p class="reading">0</p>
+    </div>
+    <script>
+        const textarea = document.querySelector(".js-textarea")
+        textarea.oninput = () => {
+            let value = textarea.value
+            document.querySelector(".soz").innerHTML = "soz : " + value.split(" ").length
+            document.querySelector(".belgi").innerHTML = "belgi : " + value.length
+            document.querySelector(".harf").innerHTML = "harf : " + value.split("").join("").length
+            document.querySelector(".gap").innerHTML = "gap : " + value.split(".").length
+            document.querySelector(".poragrof").innerHTML = "poragrof : " + value.split("   ").length
+            
+            const tezlik = 225;
+            const sozlar = value.trim().split(/\s+/).length;
+            const minutes = sozlar / tezlik;
+            const readTime = Math.ceil(minutes)
+
+            document.querySelector(".reading").innerHTML = "o'qish vaqti : " + readTime + " min"
+        }
+
+    </script>
+</body>
+</html>

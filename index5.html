@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: rgb(6, 8, 16);
+        }
+        .range{
+            width: 500px;
+            accent-color: red;
+        }
+
+        .ranges{
+            width: 500px;
+            accent-color: red;
+        }
+
+        .container{
+            width: 500px;
+            height: 400px;
+            background: rgb(12, 15, 26);
+            border: 2px solid rgb(26, 31, 46);
+            border-radius: 14px;
+        }
+
+        .title{
+            color: rgb(0, 245, 160);
+            text-shadow: rgba(0, 245, 160, 0.533) 0px 0px 20px;
+            text-align: center;
+        }
+        .daraja{
+            text-align: center;
+            color: white;
+        }
+
+        .box {
+            width: 90%;
+            overflow: hidden;
+            height: 20px;
+            margin: 0 auto;
+            background-color: antiquewhite;
+            border-radius: 14px;
+        }
+
+        span {
+            accent-color: red;
+            display: block;
+            height: 100%;
+            width: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3 class="daraja">0</h3>
+        <h1 class="title">Normal</h1>
+        <input type="range" name="" id="" min="-50" max="100" class="range">
+        <!-- <input type="ranges" name="" id="" min="-50" max="100" class="ranges"> -->
+         <div class="box">
+            <span></span>
+         </div>
+         <h2 class="qizil">0</h2>
+    </div>
+    <script>
+        const range = document.querySelector(".range")
+        const ranges = document.querySelector(".ranges")
+        const title = document.querySelector(".title")
+        const daraja = document.querySelector(".daraja")
+        const span = document.querySelector("span")
+
+        range.oninput = () => {
+            let value = range.value
+            range.style.accentColor = "blue"
+            span.style.width = `${value + 1}%`
+            span.style.backgroundColor = "blue"
+
+            if(value < 0) {
+                title.innerHTML = "Cold"
+            }
+            if(value > 0 && value < 15){
+                title.innerHTML = "Normal"
+                range.style.accentColor = "rgb(0, 245, 160)"
+                span.style.backgroundColor = "rgb(0, 245, 160)"
+                span.style.width = `${value + 1}%`
+            }
+            if(value > 15 && value < 35){
+                title.innerHTML = "Hot"
+                range.style.accentColor = "pink"
+                span.style.backgroundColor = "pink"
+            }
+            if(value > 35){
+                title.innerHTML = "Very hot"
+                range.style.accentColor = "red"
+                span.style.backgroundColor = "red"
+            }
+
+            span.innerHTML = range.style.accentColor
+
+            daraja.innerHTML = value + "<sup>o</sup>" + " C"
+        }
+    </script>
+</body>
+</html>

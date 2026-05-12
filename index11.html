@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            margin: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgb(12, 15, 26);
+        }
+        h1{
+            display: flex;
+            justify-content: center;
+            color: aqua;
+        }
+        .container{
+            padding: 100px;
+            border: 1px solid rgb(21, 21, 57);
+            border-radius: 30px;
+        }
+        button{
+            width: 100%;
+            height: 35px;
+            color: aqua;
+            background: linear-gradient(135deg, rgba(0, 245, 160, 0.8), rgba(0, 245, 160, 0.533));
+            border: none; 
+            border-radius: 10px;
+            color: rgb(255, 255, 255);
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .js-form{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .number-2{
+            background: rgb(9, 12, 23);
+    border: 1px solid rgb(26, 31, 46);
+    border-radius: 9px;
+    color: rgb(221, 227, 245);
+    padding: 10px 13px;
+    font-size: 1.2rem;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+        }
+        .number-1{
+            background: rgb(9, 12, 23);
+    border: 1px solid rgb(26, 31, 46);
+    border-radius: 9px;
+    color: rgb(221, 227, 245);
+    padding: 10px 13px;
+    font-size: 1.2rem;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="daqiqa">00</span>:<span class="soniya">00</span></h1>
+
+    <form action="" class="js-form">
+        <input type="number" name="" id="" class="number-1" placeholder="daqiqa">
+        <input type="number" name="" id="" min="0" max="60" class="number-2" placeholder="soniya">
+        <button type="submit">Boshlash</button>
+    </form>
+    </div>
+
+    <script>
+        const daqiqa = document.querySelector(".daqiqa");
+        const soniya = document.querySelector(".soniya");
+
+        const form = document.querySelector(".js-form");    
+        const number1 = document.querySelector(".number-1");
+        const number2 = document.querySelector(".number-2");
+
+        form.addEventListener("submit", function(evt) {
+            evt.preventDefault();
+            vaqt = Number(number1.value) * 60 + Number(number2.value);
+            number1.value = "";
+            number2.value = "";
+        });
+
+       let vaqt = 300;
+
+       setInterval(update, 1000);
+        function update(){
+            let str = String(Math.floor(vaqt / 60));
+            let str1 = String(vaqt % 60);
+            daqiqa.innerHTML = str.padStart(2, "0");
+            soniya.innerHTML = str1.padStart(2, "0");
+            if(vaqt > 0){
+                vaqt--;
+            }
+            console.log(vaqt);
+        }
+    </script>
+</body>
+</html>

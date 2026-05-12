@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background:rgb(12, 15, 26);
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            width: 600px;
+            height: 700px;
+            border: 5px solid rgb(26, 31, 46);
+            border-radius: 10px;
+        }
+        .header{
+            border: 1px solid black;
+            height: 100px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+        .button-wrapper{
+            display: flex;
+            justify-content: center;
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(4,100px);
+            grid-template-rows: repeat(5,100px);
+        }
+        button{
+            border-radius: 10px;
+            font-size: 32px;
+            color: white;
+            background-color: black;    
+        }
+        .subtitle, .title{
+            padding: 0 20px;
+            text-align: end;
+            color: white;
+            border: 1px solid rgb(26, 31, 46);
+        }
+        .subtitle{
+            opacity: 0.3;
+        }
+
+        .a{
+            background: linear-gradient(135deg, rgb(255, 60, 172), rgb(167, 139, 250));
+        }
+        .b{
+            background: linear-gradient(135deg, rgb(255, 60, 172), rgb(167, 139, 250));
+        }
+        .c{
+            background: linear-gradient(135deg, rgb(255, 60, 172), rgb(167, 139, 250));
+        }
+        .d{
+            background: linear-gradient(135deg, rgb(255, 60, 172), rgb(167, 139, 250));
+        }
+        .e{
+            background: linear-gradient(135deg, rgb(255, 60, 172), rgb(167, 139, 250));
+        }
+        .f{
+            background: linear-gradient(135deg, rgb(255, 60, 172), rgb(167, 139, 250));
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2 class="subtitle"></h2>
+            <h1 class="title"></h1>
+        </div>
+        <hr>
+        <div class="button-wrapper">
+            <button onclick="reset()">C</button>
+            <button onclick="deleteNumber()">❌</button>
+            <button onclick="append('%')">%</button>
+            <button onclick="append('/')" class="a">/</button>
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button onclick="append('*')" class="b">*</button>
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button onclick="append('-')" class="c">-</button>
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button onclick="append('+')" class="e">+</button>
+            <button onclick="modulNumber()">+/-</button>
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button onclick="result('=')" class="f">=</button>
+        </div>
+    </div>
+    <script>
+        const elTitle = document.querySelector(".title")
+        const elSub = document.querySelector(".subtitle")
+        
+        function append(value){
+            return elTitle.innerHTML += value
+        }
+        
+        function result(){
+            try{
+                elSub.innerHTML = eval(elTitle.innerHTML)
+                elTitle.innerHTML = ""
+            }catch(e){
+                return elTitle.innerHTML = "Xatolik"
+            }
+        }
+
+        function reset() {
+            return elTitle.innerHTML = ""
+        }
+
+        function deleteNumber() {
+            let text = elTitle.innerHTML
+            text = text.split("")
+            text.pop()
+            return elTitle.innerHTML = text.join("")
+        }
+    </script>
+</body>
+</html>
